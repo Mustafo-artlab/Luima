@@ -105,7 +105,6 @@
             letter-spacing: -0.3px;
         }
 
-        /* Sidebar */
         #sidebar-overlay {
             display: none;
             position: fixed;
@@ -114,13 +113,10 @@
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             z-index: 40;
-            opacity: 0;
-            transition: opacity 0.25s ease;
         }
 
         #sidebar-overlay.visible {
             display: block;
-            opacity: 1;
         }
 
         #sidebar {
@@ -130,7 +126,7 @@
             width: 280px;
             height: 100%;
             height: 100dvh;
-            background: rgba(250, 248, 243, 0.94);
+            background: rgba(250, 248, 243, 0.96);
             backdrop-filter: blur(28px);
             -webkit-backdrop-filter: blur(28px);
             border-right: 1px solid #FFFFFF;
@@ -216,7 +212,6 @@
             padding: 4px 6px;
         }
 
-        /* Chat Area */
         #chat-container {
             flex: 1;
             overflow-y: auto;
@@ -329,7 +324,6 @@
             50% { opacity: 0; }
         }
 
-        /* Input Area (Banner reklama uchun pastdan joy qoldirilgan) */
         .input-wrapper {
             padding: 8px 14px;
             padding-bottom: calc(58px + env(safe-area-inset-bottom));
@@ -385,7 +379,6 @@
             background: #57534E;
         }
 
-        /* Yashirin Admin Modal */
         #admin-modal {
             display: none;
             position: fixed;
@@ -470,7 +463,12 @@
     <div class="input-wrapper">
         <div class="input-box">
             <textarea id="prompt-input" rows="1" placeholder="Xabar yozing..."></textarea>
-            <button id="send-btn" aria-label="Yuborish"></button>
+            <button id="send-btn" aria-label="Yuborish">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </button>
         </div>
     </div>
 
@@ -493,19 +491,18 @@
 
     <script>
         const _k1 = "AQ.Ab8RN6I2Gr8qy4Kss_1v700y";
-const _k2 = "2N0SEDI_TBdVl7GgicPCnw3PxA";
-const DEFAULT_API_KEY = _k1 + _k2;
-      
+        const _k2 = "2N0SEDI_TBdVl7GgicPCnw3PxA";
+        const DEFAULT_API_KEY = _k1 + _k2;
 
         const safeStorage = {
             get(key, fallback) {
                 try {
                     const val = localStorage.getItem(key);
                     return val !== null ? val : fallback;
-                } catch { return fallback; }
+                } catch (e) { return fallback; }
             },
             set(key, val) {
-                try { localStorage.setItem(key, val); } catch {}
+                try { localStorage.setItem(key, val); } catch (e) {}
             }
         };
 
@@ -564,7 +561,7 @@ const DEFAULT_API_KEY = _k1 + _k2;
         try {
             chats = JSON.parse(safeStorage.get('lumina_chats', '[]'));
             if (!Array.isArray(chats)) chats = [];
-        } catch { chats = []; }
+        } catch (e) { chats = []; }
 
         let currentChatId = null;
         let isGenerating = false;
@@ -578,8 +575,8 @@ const DEFAULT_API_KEY = _k1 + _k2;
         const promptInput = document.getElementById('prompt-input');
         const sendBtn = document.getElementById('send-btn');
 
-        const SEND_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
-        const STOP_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"></rect></svg>`;
+        const SEND_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>';
+        const STOP_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"></rect></svg>';
 
         function setButtonState(generating) {
             isGenerating = generating;
@@ -605,8 +602,4 @@ const DEFAULT_API_KEY = _k1 + _k2;
 
         function closeSidebar() {
             sidebar.classList.remove('open');
-            sidebarOverlay.classList.remove('visible');
-        }
-
-        document.getElementById('menu-btn').addEventListener('click', openSidebar);
-        sidebarOverlay.addEventListener('click', c
+            sidebarOverlay.classList.remove('v
